@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blockchain Supply Chain Transparency | School Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    section {
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 12px;
+      width: 100%;
+      margin-top: 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 16px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #e2e8f0;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Blockchain Supply Chain Transparency</h1>
+  <p>School Project Demo Website</p>
+</header>
+
+<section>
+
+  <div class="card">
+    <h2>📘 Project Explanation</h2>
+    <p>
+      This website demonstrates how blockchain can be used to track products
+      across the supply chain. Each product has a unique ID, and its journey
+      from farm to consumer is recorded in a transparent and tamper-proof way.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>🔍 Track a Product</h2>
+    <input id="productId" placeholder="Enter Product ID e.g. 1001" />
+    <button onclick="trackProduct()">Track Product</button>
+  </div>
+
+  <div class="card" id="result" style="display:none;"></div>
+
+  <div class="card">
+    <h2>🧪 Sample Product IDs</h2>
+    <ul>
+      <li>1001 – Cocoa Supply Chain</li>
+      <li>2002 – Rice Supply Chain</li>
+      <li>3003 – Tomato Supply Chain</li>
+    </ul>
+  </div>
+
+</section>
+
+<footer>
+  <p>Created for School Project | Blockchain in Supply Chain Transparency</p>
+</footer>
+
+<script>
+  const blockchainData = {
+    "1001": [
+      "Farm: Cocoa Farm - Ondo State",
+      "Processing: Cocoa Factory - Ibadan",
+      "Distribution: Lagos Warehouse",
+      "Retail: Supermarket Lagos"
+    ],
+    "2002": [
+      "Farm: Rice Farm - Kebbi State",
+      "Processing: Rice Mill - Minna",
+      "Distribution: Abuja Warehouse",
+      "Retail: Market Abuja"
+    ],
+    "3003": [
+      "Farm: Tomato Farm - Jos",
+      "Processing: Tomato Factory - Kano",
+      "Distribution: Kaduna Warehouse",
+      "Retail: Local Store Kaduna"
+    ]
+  };
+
+  function trackProduct() {
+    const id = document.getElementById("productId").value;
+    const result = document.getElementById("result");
+
+    if (blockchainData[id]) {
+      result.style.display = "block";
+      result.innerHTML = "<h3>📦 Product Journey</h3><ul>" +
+        blockchainData[id].map(step => `<li>${step}</li>`).join("") +
+        "</ul>";
+    } else {
+      result.style.display = "block";
+      result.innerHTML = "<p>❌ Product not found. Try sample IDs: 1001, 2002, 3003</p>";
+    }
+  }
+</script>
+
+</body>
+</html>
